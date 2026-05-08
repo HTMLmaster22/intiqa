@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>Intiqa AI — مقابلة ذكاء اصطناعي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #080c12;
+  --bg2: #0e1520;
+  --bg3: #141e2e;
+  --border: rgba(99,179,237,0.12);
+  --accent: #63b3ed;
+  --accent2: #4facde;
+  --gold: #f6c90e;
+  --text: #f0f4f8;
+  --text2: #8aa4bf;
+  --success: #48bb78;
+  --danger: #fc8181;
+  --glow: 0 0 40px rgba(99,179,237,0.15);
+  --r: 16px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Background ── */
+.bg-grid {
+  position: fixed; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(rgba(99,179,237,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99,179,237,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.bg-glow {
+  position: fixed; inset: 0; z-index: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(99,179,237,0.06) 0%, transparent 70%);
+}
+
+/* ── Layout ── */
+.container {
+  position: relative; z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 20px;
+}
+
+/* ── Header ── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.logo {
+  display: flex; align-items: center; gap: 12px;
+}
+.logo-mark {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Space Mono', monospace;
+  font-weight: 700; font-size: 16px; color: #fff;
+  box-shadow: 0 0 20px rgba(99,179,237,0.3);
+}
+.logo-text {
+  font-size: 20px; font-weight: 700; color: var(--text);
+  letter-spacing: -0.5px;
+}
+.logo-sub {
+  font-size: 11px; color: var(--text2); font-weight: 400;
+  font-family: 'Space Mono', monospace;
+}
+.header-badge {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(72,187,120,0.1);
+  border: 1px solid rgba(72,187,120,0.2);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 12px; color: var(--success);
+}
+.dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--success);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+/* ── Screens ── */
+.screen { display: none; flex-direction: column; flex: 1; }
+.screen.active { display: flex; }
+
+/* ── Welcome Screen ── */
+.welcome-hero {
+  flex: 1;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 20px 0 40px;
+}
+.ai-avatar {
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--bg3), var(--bg2));
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 28px;
+  position: relative;
+  box-shadow: var(--glow);
+}
+.ai-avatar-inner {
+  width: 70px; height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), #2d7dd2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+}
+.ai-avatar-ring {
+  position: absolute; inset: -8px;
+  border-radius: 50%;
+  border: 1px solid rgba(99,179,237,0.2);
+  animation: ring-pulse 3s ease-in-out infinite;
+}
+.ai-avatar-ring2 {
+  position: absolute; inset: -16px;
+  border-radius: 50%;
+  border: 1px solid rgba(99,179,237,0.08);
+  animation: ring-pulse 3s ease-in-out infinite 0.5s;
+}
+.welcome-title {
+  font-size: 28px; font-weight: 700;
+  line-height: 1.3; margin-bottom: 12px;
+  background: linear-gradient(135deg, var(--text), var(--text2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.welcome-sub {
+  font-size: 15px; color: var(--text2);
+  line-height: 1.7; max-width: 420px;
+  margin: 0 auto 32px;
+}
+.job-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 20px 24px;
+  text-align: right;
+  margin-bottom: 32px;
+  width: 100%;
+  max-width: 420px;
+}
+.job-label { font-size: 11px; color: var(--text2); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.job-title-text { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.job-company { font-size: 13px; color: var(--accent); }
+
+.info-cards {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 12px;
+  width: 100%; max-width: 420px; margin-bottom: 32px;
+}
+.info-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 12px; text-align: center;
+}
+.info-card-icon { font-size: 20px; margin-bottom: 6px; }
+.info-card-label { font-size: 10px; color: var(--text2); margin-bottom: 3px; }
+.info-card-val { font-size: 13px; font-weight: 700; color: var(--text); }
+
+.btn-start {
+  background: linear-gradient(135deg, var(--accent), #2d7dd2);
+  color: #fff; border: none;
+  border-radius: 14px; padding: 16px 48px;
+  font-size: 17px; font-weight: 700;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  cursor: pointer; width: 100%; max-width: 420px;
+  box-shadow: 0 8px 32px rgba(99,179,237,0.3);
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.btn-start:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(99,179,237,0.4); }
+.btn-start:active { transform: scale(0.98); }
+
+/* ── Interview Screen ── */
+.interview-layout {
+  display: flex; flex-direction: column; flex: 1; gap: 16px;
+}
+
+/* AI Speaking section */
+.ai-panel {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.ai-panel::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.ai-panel.speaking::before { opacity: 1; animation: scan-line 2s linear infinite; }
+
+.ai-face {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), #2d7dd2);
+  margin: 0 auto 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  position: relative;
+}
+.ai-speaking-rings {
+  position: absolute; inset: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(99,179,237,0.4);
+  display: none;
+}
+.ai-panel.speaking .ai-speaking-rings { display: block; animation: ring-expand 1.5s ease-in-out infinite; }
+
+.ai-status {
+  font-size: 12px; color: var(--accent);
+  font-family: 'Space Mono', monospace;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+.ai-message {
+  font-size: 16px; color: var(--text);
+  line-height: 1.8; font-weight: 400;
+  min-height: 60px;
+}
+
+/* Waveform */
+.waveform {
+  display: flex; align-items: center; justify-content: center;
+  gap: 4px; height: 40px; margin: 16px 0 0;
+}
+.wave-bar {
+  width: 3px; border-radius: 3px;
+  background: var(--accent);
+  opacity: 0.3;
+  transition: height 0.1s, opacity 0.1s;
+}
+.waveform.active .wave-bar {
+  opacity: 1;
+  animation: wave-dance 0.8s ease-in-out infinite;
+}
+.wave-bar:nth-child(1) { animation-delay: 0s; }
+.wave-bar:nth-child(2) { animation-delay: 0.1s; }
+.wave-bar:nth-child(3) { animation-delay: 0.2s; }
+.wave-bar:nth-child(4) { animation-delay: 0.3s; }
+.wave-bar:nth-child(5) { animation-delay: 0.4s; }
+.wave-bar:nth-child(6) { animation-delay: 0.3s; }
+.wave-bar:nth-child(7) { animation-delay: 0.2s; }
+.wave-bar:nth-child(8) { animation-delay: 0.1s; }
+.wave-bar:nth-child(9) { animation-delay: 0s; }
+
+/* Transcript */
+.transcript-box {
+  flex: 1;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px;
+  overflow-y: auto;
+  max-height: 280px;
+  display: flex; flex-direction: column; gap: 12px;
+  scroll-behavior: smooth;
+}
+.transcript-box:empty::after {
+  content: 'ستظهر المحادثة هنا...';
+  color: var(--text2); font-size: 13px;
+  display: flex; align-items: center; justify-content: center;
+  height: 100%;
+}
+.msg {
+  display: flex; gap: 10px;
+  animation: msg-in 0.3s cubic-bezier(0.22,1,0.36,1) both;
+}
+.msg.user { flex-direction: row-reverse; }
+.msg-avatar {
+  width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+}
+.msg.ai .msg-avatar { background: linear-gradient(135deg, var(--accent), #2d7dd2); }
+.msg.user .msg-avatar { background: var(--bg3); border: 1px solid var(--border); }
+.msg-bubble {
+  max-width: 80%; border-radius: 14px; padding: 10px 14px;
+  font-size: 14px; line-height: 1.7;
+}
+.msg.ai .msg-bubble {
+  background: var(--bg3); color: var(--text);
+  border-bottom-right-radius: 4px;
+}
+.msg.user .msg-bubble {
+  background: rgba(99,179,237,0.12); color: var(--text);
+  border-bottom-left-radius: 4px;
+  border: 1px solid rgba(99,179,237,0.2);
+}
+
+/* Controls */
+.controls {
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+}
+.mic-btn {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: var(--bg2);
+  border: 2px solid var(--border);
+  color: var(--text2); font-size: 32px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s cubic-bezier(0.22,1,0.36,1);
+  position: relative;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.mic-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: scale(1.05);
+}
+.mic-btn.recording {
+  background: rgba(252,129,129,0.1);
+  border-color: var(--danger);
+  color: var(--danger);
+  animation: mic-pulse 1.5s ease-in-out infinite;
+}
+.mic-btn.disabled { opacity: 0.4; cursor: not-allowed; }
+.mic-ring {
+  position: absolute; inset: -8px; border-radius: 50%;
+  border: 2px solid var(--danger);
+  opacity: 0; display: none;
+}
+.mic-btn.recording .mic-ring { display: block; animation: ring-expand 1.5s ease-in-out infinite; }
+
+.mic-hint { font-size: 13px; color: var(--text2); }
+.mic-hint span { color: var(--accent); }
+
+.progress-bar {
+  width: 100%; max-width: 420px;
+  height: 4px; background: var(--bg3); border-radius: 4px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #2d7dd2);
+  border-radius: 4px;
+  transition: width 0.3s;
+}
+
+/* ── Thank You Screen ── */
+.thankyou-content {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 20px;
+}
+.thankyou-icon {
+  font-size: 64px; margin-bottom: 24px;
+  animation: bounce-in 0.6s cubic-bezier(0.22,1,0.36,1) both;
+}
+.thankyou-title {
+  font-size: 26px; font-weight: 700; margin-bottom: 12px;
+  color: var(--text);
+}
+.thankyou-sub {
+  font-size: 15px; color: var(--text2); line-height: 1.8;
+  max-width: 380px; margin: 0 auto 32px;
+}
+.thankyou-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 16px; padding: 20px 24px;
+  font-size: 14px; color: var(--text2); line-height: 1.8;
+  max-width: 380px; margin: 0 auto;
+}
+.thankyou-card strong { color: var(--accent); }
+
+/* ── Animations ── */
+@keyframes pulse-dot { 0%,100%{opacity:1}50%{opacity:0.4} }
+@keyframes ring-pulse { 0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.03)} }
+@keyframes ring-expand { 0%{transform:scale(1);opacity:0.6}100%{transform:scale(1.4);opacity:0} }
+@keyframes scan-line { 0%{background-position:-100% 0}100%{background-position:200% 0} }
+@keyframes wave-dance { 0%,100%{height:8px}50%{height:28px} }
+@keyframes mic-pulse { 0%,100%{box-shadow:0 0 0 0 rgba(252,129,129,0.4)}50%{box-shadow:0 0 0 12px rgba(252,129,129,0)} }
+@keyframes msg-in { from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)} }
+@keyframes bounce-in { 0%{transform:scale(0.5);opacity:0}60%{transform:scale(1.1)}100%{transform:scale(1);opacity:1} }
+@keyframes fadein { from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)} }
+
+.animate-in { animation: fadein 0.5s cubic-bezier(0.22,1,0.36,1) both; }
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
+
+/* ── Permission Modal ── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(8,12,18,0.9);
+  backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.modal {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 32px 28px;
+  max-width: 360px; width: 100%;
+  text-align: center;
+  animation: bounce-in 0.4s cubic-bezier(0.22,1,0.36,1) both;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+}
+.modal-icon { font-size: 48px; margin-bottom: 16px; }
+.modal-title { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+.modal-sub { font-size: 14px; color: var(--text2); line-height: 1.7; margin-bottom: 24px; }
+.modal-btn {
+  background: linear-gradient(135deg, var(--accent), #2d7dd2);
+  color: #fff; border: none; border-radius: 12px;
+  padding: 14px 32px; font-size: 15px; font-weight: 700;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  cursor: pointer; width: 100%;
+  box-shadow: 0 4px 20px rgba(99,179,237,0.3);
+  transition: all 0.2s;
+}
+.modal-btn:hover { transform: translateY(-1px); }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<!-- Permission Modal -->
+<div class="modal-overlay" id="perm-modal" style="display:none">
+  <div class="modal">
+    <div class="modal-icon">🎙️</div>
+    <div class="modal-title">السماح بالوصول للميكروفون</div>
+    <div class="modal-sub">تحتاج هذه المقابلة إلى الوصول لميكروفونك حتى تتمكن من التحدث مع المُقابِل الذكي.</div>
+    <button class="modal-btn" onclick="requestMic()">السماح والمتابعة</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <div class="logo-mark">IQ</div>
+      <div>
+        <div class="logo-text">Intiqa</div>
+        <div class="logo-sub">AI INTERVIEW</div>
+      </div>
+    </div>
+    <div class="header-badge">
+      <div class="dot"></div>
+      <span>مقابلة آمنة ومشفرة</span>
+    </div>
+  </div>
+
+  <!-- SCREEN 1: Welcome -->
+  <div class="screen active" id="screen-welcome">
+    <div class="welcome-hero">
+      <div class="ai-avatar animate-in">
+        <div class="ai-avatar-ring"></div>
+        <div class="ai-avatar-ring2"></div>
+        <div class="ai-avatar-inner">🤖</div>
+      </div>
+      <div class="welcome-title animate-in delay-1">مرحباً بك في مقابلتك<br/>مع الذكاء الاصطناعي</div>
+      <div class="welcome-sub animate-in delay-2">ستجري مقابلتك مع مُقابِل ذكي متخصص. المقابلة باللغة العربية وتستغرق من 10 إلى 15 دقيقة.</div>
+
+      <div class="job-card animate-in delay-3">
+        <div class="job-label">الوظيفة المتقدم إليها</div>
+        <div class="job-title-text" id="display-job">IT Service Delivery Specialist</div>
+        <div class="job-company" id="display-company">Silah Tamkeen</div>
+      </div>
+
+      <div class="info-cards animate-in delay-4">
+        <div class="info-card">
+          <div class="info-card-icon">⏱️</div>
+          <div class="info-card-label">المدة</div>
+          <div class="info-card-val">15 دقيقة</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-icon">🎙️</div>
+          <div class="info-card-label">اللغة</div>
+          <div class="info-card-val">عربي</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-icon">🔒</div>
+          <div class="info-card-label">الخصوصية</div>
+          <div class="info-card-val">آمن</div>
+        </div>
+      </div>
+
+      <button class="btn-start animate-in delay-5" onclick="startInterview()">
+        <span>🚀</span>
+        ابدأ المقابلة
+      </button>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: Interview -->
+  <div class="screen" id="screen-interview">
+    <div class="interview-layout">
+
+      <!-- AI Panel -->
+      <div class="ai-panel" id="ai-panel">
+        <div class="ai-face">
+          <div class="ai-speaking-rings"></div>
+          🤖
+        </div>
+        <div class="ai-status" id="ai-status">جاهز للمقابلة</div>
+        <div class="ai-message" id="ai-message">مرحباً! سأبدأ بطرح بعض الأسئلة...</div>
+        <div class="waveform" id="ai-waveform">
+          <div class="wave-bar" style="height:12px"></div>
+          <div class="wave-bar" style="height:20px"></div>
+          <div class="wave-bar" style="height:8px"></div>
+          <div class="wave-bar" style="height:24px"></div>
+          <div class="wave-bar" style="height:16px"></div>
+          <div class="wave-bar" style="height:28px"></div>
+          <div class="wave-bar" style="height:12px"></div>
+          <div class="wave-bar" style="height:20px"></div>
+          <div class="wave-bar" style="height:8px"></div>
+        </div>
+      </div>
+
+      <!-- Progress -->
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="font-size:12px;color:var(--text2);white-space:nowrap" id="progress-label">سؤال 1 من 10</div>
+        <div class="progress-bar" style="flex:1">
+          <div class="progress-fill" id="progress-fill" style="width:10%"></div>
+        </div>
+      </div>
+
+      <!-- Transcript -->
+      <div class="transcript-box" id="transcript"></div>
+
+      <!-- Controls -->
+      <div class="controls">
+        <button class="mic-btn disabled" id="mic-btn" onclick="toggleRecording()">
+          <div class="mic-ring"></div>
+          🎙️
+        </button>
+        <div class="mic-hint" id="mic-hint">انتظر حتى ينتهي المُقابِل من الكلام</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SCREEN 3: Thank You -->
+  <div class="screen" id="screen-done">
+    <div class="thankyou-content">
+      <div class="thankyou-icon">✅</div>
+      <div class="thankyou-title">انتهت المقابلة بنجاح!</div>
+      <div class="thankyou-sub">شكراً لوقتك. سيقوم فريق الموارد البشرية بمراجعة مقابلتك والتواصل معك قريباً.</div>
+      <div class="thankyou-card">
+        <strong>ما يحدث الآن:</strong><br/>
+        يقوم الذكاء الاصطناعي بتحليل إجاباتك وإعداد تقرير شامل لفريق التوظيف يتضمن نقاط قوتك ومجالات التطوير.
+      </div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+// ── Config ──────────────────────────────────────────────────
+const SUPABASE_URL = 'https://xpcmoaxosppgaoprjnhu.supabase.co';
+const SUPABASE_KEY = 'YOUR_SUPABASE_ANON_KEY_HERE'; // Replace before deploying
+
+// ── URL Params ───────────────────────────────────────────────
+const params = new URLSearchParams(window.location.search);
+const JOB_TITLE = params.get('job') || 'الوظيفة المتقدم إليها';
+const COMPANY = params.get('company') || 'الشركة';
+const CANDIDATE_NAME = params.get('name') || 'المرشح';
+const SESSION_ID = params.get('session') || null;
+const LANG = params.get('lang') || 'ar';
+
+document.getElementById('display-job').textContent = JOB_TITLE;
+document.getElementById('display-company').textContent = COMPANY;
+
+// ── State ────────────────────────────────────────────────────
+let sessionId = SESSION_ID;
+let isRecording = false;
+let isAISpeaking = false;
+let recognition = null;
+let questionCount = 0;
+let maxQuestions = 10;
+let synth = window.speechSynthesis;
+let currentUtterance = null;
+
+// ── Speech Recognition Setup ─────────────────────────────────
+function setupSpeech() {
+  if(!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+    alert('متصفحك لا يدعم التعرف على الصوت. يرجى استخدام Google Chrome.');
+    return false;
+  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  recognition = new SR();
+  recognition.lang = LANG === 'ar' ? 'ar-SA' : 'en-US';
+  recognition.continuous = false;
+  recognition.interimResults = true;
+  recognition.maxAlternatives = 1;
+
+  recognition.onstart = () => {
+    isRecording = true;
+    setMicState('recording');
+  };
+
+  recognition.onresult = (e) => {
+    const transcript = Array.from(e.results)
+      .map(r => r[0].transcript).join('');
+    if(e.results[0].isFinal && transcript.trim()) {
+      addMessage('user', transcript);
+      sendToAI(transcript);
+    }
+  };
+
+  recognition.onerror = (e) => {
+    console.error('Speech error:', e.error);
+    isRecording = false;
+    setMicState('idle');
+    if(e.error === 'no-speech') {
+      setMicHint('لم يتم التقاط صوت. حاول مجدداً 🎙️');
+    }
+  };
+
+  recognition.onend = () => {
+    isRecording = false;
+    if(!isAISpeaking) setMicState('idle');
+  };
+
+  return true;
+}
+
+// ── Mic Permission ───────────────────────────────────────────
+async function requestMic() {
+  try {
+    await navigator.mediaDevices.getUserMedia({ audio: true });
+    document.getElementById('perm-modal').style.display = 'none';
+    beginInterview();
+  } catch(e) {
+    alert('لم يتم السماح بالوصول للميكروفون. يرجى السماح والمحاولة مجدداً.');
+  }
+}
+
+// ── Start Interview ──────────────────────────────────────────
+function startInterview() {
+  showScreen('interview');
+  if(!setupSpeech()) return;
+  // Check mic permission
+  navigator.permissions?.query({name:'microphone'}).then(result => {
+    if(result.state === 'granted') {
+      beginInterview();
+    } else {
+      document.getElementById('perm-modal').style.display = 'flex';
+    }
+  }).catch(() => {
+    document.getElementById('perm-modal').style.display = 'flex';
+  });
+}
+
+async function beginInterview() {
+  setAIStatus('يتصل...');
+  try {
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/ai-hr-interview`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SUPABASE_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_KEY
+      },
+      body: JSON.stringify({
+        action: 'start',
+        candidate_name: CANDIDATE_NAME,
+        job_title: JOB_TITLE,
+        company_name: COMPANY,
+        language: LANG,
+        mode: 'chat'
+      })
+    });
+    const data = await res.json();
+    if(data.success) {
+      sessionId = data.session_id;
+      speakAI(data.greeting);
+    } else {
+      throw new Error(data.error || 'فشل الاتصال');
+    }
+  } catch(e) {
+    console.error(e);
+    // Fallback greeting if edge function not deployed
+    speakAI(`مرحباً ${CANDIDATE_NAME}! أنا مُقابِلك الذكي من Intiqa AI. سأطرح عليك بعض الأسئلة حول تجربتك وخبراتك لوظيفة ${JOB_TITLE} في ${COMPANY}. هل أنت جاهز للبدء؟`);
+  }
+}
+
+// ── AI Text-to-Speech ────────────────────────────────────────
+function speakAI(text) {
+  if(!text) return;
+  isAISpeaking = true;
+  setAIStatus('يتكلم...');
+  setMicState('disabled');
+  setAIPanelSpeaking(true);
+  updateAIMessage(text);
+  addMessage('ai', text);
+
+  synth.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = LANG === 'ar' ? 'ar-SA' : 'en-US';
+  utterance.rate = 0.9;
+  utterance.pitch = 1.1;
+
+  // Try to find Arabic voice
+  const voices = synth.getVoices();
+  const arVoice = voices.find(v => v.lang.includes('ar'));
+  if(arVoice) utterance.voice = arVoice;
+
+  utterance.onstart = () => {
+    document.getElementById('ai-waveform').classList.add('active');
+  };
+  utterance.onend = () => {
+    isAISpeaking = false;
+    setAIStatus('انتهى — تحدث الآن');
+    setAIPanelSpeaking(false);
+    setMicState('idle');
+    setMicHint('اضغط وتحدث 🎙️');
+    document.getElementById('ai-waveform').classList.remove('active');
+  };
+  utterance.onerror = () => {
+    isAISpeaking = false;
+    setMicState('idle');
+    setAIPanelSpeaking(false);
+    document.getElementById('ai-waveform').classList.remove('active');
+  };
+
+  currentUtterance = utterance;
+  synth.speak(utterance);
+}
+
+// ── Send to AI ───────────────────────────────────────────────
+async function sendToAI(userText) {
+  setAIStatus('يفكر...');
+  setMicState('disabled');
+
+  try {
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/ai-hr-interview`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SUPABASE_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_KEY
+      },
+      body: JSON.stringify({
+        action: 'chat',
+        session_id: sessionId,
+        candidate_message: userText
+      })
+    });
+    const data = await res.json();
+    if(data.success) {
+      questionCount++;
+      updateProgress();
+      if(data.is_complete) {
+        speakAI(data.ai_response);
+        setTimeout(() => showScreen('done'), 4000);
+      } else {
+        speakAI(data.ai_response);
+      }
+    } else {
+      throw new Error(data.error || 'خطأ');
+    }
+  } catch(e) {
+    console.error(e);
+    speakAI('عذراً، حدث خطأ تقني. هل يمكنك إعادة إجابتك؟');
+  }
+}
+
+// ── Recording Toggle ─────────────────────────────────────────
+function toggleRecording() {
+  if(isAISpeaking) return;
+  if(isRecording) {
+    recognition?.stop();
+    isRecording = false;
+    setMicState('idle');
+  } else {
+    try {
+      recognition?.start();
+      setMicHint('جارٍ الاستماع... تحدث الآن');
+    } catch(e) {
+      console.error(e);
+    }
+  }
+}
+
+// ── UI Helpers ───────────────────────────────────────────────
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(`screen-${name}`).classList.add('active');
+}
+
+function setAIStatus(text) {
+  document.getElementById('ai-status').textContent = text;
+}
+
+function updateAIMessage(text) {
+  document.getElementById('ai-message').textContent = text;
+}
+
+function setAIPanelSpeaking(speaking) {
+  const panel = document.getElementById('ai-panel');
+  speaking ? panel.classList.add('speaking') : panel.classList.remove('speaking');
+}
+
+function setMicState(state) {
+  const btn = document.getElementById('mic-btn');
+  btn.className = 'mic-btn';
+  if(state === 'recording') btn.classList.add('recording');
+  if(state === 'disabled') btn.classList.add('disabled');
+  btn.innerHTML = `<div class="mic-ring"></div>${state === 'recording' ? '⏹️' : '🎙️'}`;
+}
+
+function setMicHint(text) {
+  document.getElementById('mic-hint').innerHTML = text;
+}
+
+function addMessage(role, text) {
+  const box = document.getElementById('transcript');
+  const div = document.createElement('div');
+  div.className = `msg ${role}`;
+  div.innerHTML = `
+    <div class="msg-avatar">${role === 'ai' ? '🤖' : '👤'}</div>
+    <div class="msg-bubble">${text}</div>
+  `;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function updateProgress() {
+  const pct = Math.min((questionCount / maxQuestions) * 100, 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-label').textContent = `سؤال ${questionCount} من ${maxQuestions}`;
+}
+
+// ── Load voices async ────────────────────────────────────────
+if(synth) {
+  synth.addEventListener('voiceschanged', () => { synth.getVoices(); });
+  synth.getVoices();
+}
+</script>
+</body>
+</html>
